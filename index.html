@@ -130,7 +130,15 @@
   .footRow span:first-child{color:var(--muted);flex:0 0 auto}
   .footRow span:last-child{color:var(--cream)}
   .phones{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0}
-  .phones span{direction:ltr;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:12.5px;color:#eadfce;letter-spacing:.03em}
+  .phones a{direction:ltr;display:inline-block;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:12.5px;color:#eadfce;letter-spacing:.03em;text-decoration:none}
+  .phones a:active{background:rgba(232,199,106,.14);border-color:var(--line2);color:#fff}
+  .phonesHint{margin:10px 0 0;font-size:11.5px;color:#8b7b6f;text-align:center}
+  .fields{display:flex;flex-direction:column;gap:9px;margin:0 0 14px}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field span{font-size:11.5px;color:var(--muted)}
+  .field input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--cream);font-family:inherit;font-size:14px;outline:none;transition:border-color .15s,background .15s}
+  .field input:focus{border-color:rgba(232,199,106,.55);background:rgba(255,255,255,.06)}
+  .field input::placeholder{color:#7f7065}
   .demo{margin:18px 0 0;font-size:11.5px;color:#8b7b6f;line-height:1.85}
   .demo b{color:#a9988a;font-weight:700}
 
@@ -245,8 +253,12 @@
     <h3 id="sheetTitle">طلبك</h3>
     <div id="sheetLines"></div>
     <div class="sumRow"><span>الإجمالي</span><b id="sheetSum">0 ج.م</b></div>
+    <div class="fields">
+      <label class="field"><span>الاسم</span><input id="fName" type="text" autocomplete="name" placeholder="اسمك"></label>
+      <label class="field"><span>العنوان</span><input id="fAddr" type="text" autocomplete="street-address" placeholder="العنوان اللي الطلب هيتبعت عليه"></label>
+    </div>
     <div class="sheetActions" id="sheetActions"></div>
-    <p class="sheetNote">الرسالة فيها الأصناف والكميات والإجمالي، وفيها خانة للاسم والعنوان تكمّلها قبل ما تبعتها.</p>
+    <p class="sheetNote">الاسم والعنوان اللي بتكتبهم هنا بينزلوا جوّه رسالة الواتساب مع الأصناف والكميات والإجمالي.</p>
   </div>
 </div>
 
@@ -357,7 +369,7 @@ var CATEGORIES = [
 ];
 
 /* =====================  المنطق  ===================== */
-var state = { q: '', cart: {}, active: null };
+var state = { q: '', cart: {}, active: null, name: '', addr: '' };
 
 function byId(i){ return document.getElementById(i); }
 function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
@@ -388,9 +400,13 @@ function orderText(){
     if (q) lines.push('• ' + q + ' × ' + r.item.name + ' = ' + money(r.item.price*q));
   });
   lines.push('الإجمالي: ' + money(total()));
-  lines.push('');
-  lines.push('الاسم: ');
-  lines.push('العنوان: ');
+  var nm = (state.name || '').trim();
+  var ad = (state.addr || '').trim();
+  if (nm || ad){
+    lines.push('');
+    if (nm) lines.push('الاسم: ' + nm);
+    if (ad) lines.push('العنوان: ' + ad);
+  }
   return lines.join('\n');
 }
 function waHref(){
@@ -618,8 +634,14 @@ function renderFacts(){
   row('التوصيل','خدمة توصيل لحد باب البيت.');
   var p = byId('phonesBox'); p.innerHTML='';
   CONFIG.phones.forEach(function(ph){
-    var s = el('span',null,ph); s.setAttribute('dir','ltr'); p.appendChild(s);
+    var a = el('a',null,ph);
+    a.setAttribute('dir','ltr');
+    a.setAttribute('href','tel:'+ph);
+    a.setAttribute('aria-label','اتصل على '+ph);
+    p.appendChild(a);
   });
+  var hint = el('p','phonesHint','لو الرقم مشغول جرّب الرقم اللي بعده');
+  p.appendChild(hint);
 }
 
 /* تتبع القسم الظاهر وانت بتنزل */
@@ -647,6 +669,8 @@ byId('q').addEventListener('input', function(e){
     for (var i=0;i<chips.length;i++) chips[i].setAttribute('aria-pressed','false');
   }
 });
+byId('fName').addEventListener('input', function(e){ state.name = e.target.value; renderSheet(); renderBar(); });
+byId('fAddr').addEventListener('input', function(e){ state.addr = e.target.value; renderSheet(); renderBar(); });
 byId('barTotal').addEventListener('click', openSheet);
 byId('sheetBg').addEventListener('click', closeSheet);
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
