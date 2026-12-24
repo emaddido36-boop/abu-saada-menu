@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منيو أبو سعدة — تيك أواي</title>
+<meta name="description" content="أصناف المنيو بأسعارها زي ما هي مطبوعة. علّم على اللي عايزه، والطلب بيتجمع وتتبعت رسالة واحدة على واتساب.">
+<meta property="og:title" content="منيو شيش كباب أبو سعدة">
+<meta property="og:description" content="أصناف المنيو بأسعارها زي ما هي مطبوعة. الطلب بيتجمع وتتبعت رسالة واحدة على واتساب.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://emaddido36-boop.github.io/abu-saada-menu/preview.jpg">
+<style>
+  :root{
+    --ink:#251f21; --ink2:#585254; --hairline:#eae9ea;
+    --red:#6f1a1a; --gold:#8a6a1f; --sand:#f4efec; --page:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--sand); color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,sans-serif;
+    font-size:14px; line-height:24px; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:16px 12px 40px}
+  .card{background:var(--page);border-radius:24px;padding:24px;box-shadow:0 1px 2px rgba(37,31,33,.06),0 8px 24px rgba(37,31,33,.05)}
+  @media (max-width:520px){ .wrap{padding:0} .card{border-radius:0;padding:20px 16px 32px;box-shadow:none} }
+  .accent{height:4px;border-radius:2px;background:linear-gradient(90deg,#6f1a1a,#c9a227);margin-bottom:18px}
+  h1{font-size:28px;line-height:36px;margin:0 0 6px;font-weight:700;letter-spacing:0}
+  .fact{color:var(--ink2);margin:0 0 14px;font-size:14px}
+  .intro{margin:0 0 10px;font-size:14px;line-height:24px}
+  .demo{margin:14px 0 0;font-size:12px;line-height:20px;color:var(--ink2)}
+  .label{font-size:12px;color:var(--ink2);margin:28px 0 6px}
+  h2{font-size:21px;line-height:30px;margin:0 0 14px;font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .chip{
+    appearance:none;border:1px solid var(--hairline);background:#fff;color:var(--ink);
+    border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:600;
+    cursor:pointer;font-family:inherit;
+  }
+  .chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  .searchLabel{display:block;font-size:12px;color:var(--ink2)}
+  .search{
+    display:block;width:100%;margin-top:6px;min-height:44px;padding:0 12px;
+    border:1px solid var(--hairline);border-radius:8px;background:#fff;color:var(--ink);
+    font-size:14px;font-family:inherit;
+  }
+  .search:focus{outline:2px solid var(--red);outline-offset:1px}
+  .note{font-size:12px;line-height:20px;color:var(--ink2);margin:0 0 10px}
+  .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--hairline)}
+  .item:last-child{border-bottom:0}
+  .itemName{font-size:15px;line-height:24px;font-weight:600}
+  .itemNote{margin-top:2px;font-size:12px;line-height:20px;color:var(--ink2)}
+  .itemTag{margin-top:4px;font-size:11px;color:var(--ink2)}
+  .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .price{font-size:15px;font-weight:600;color:var(--gold);white-space:nowrap}
+  .add{
+    appearance:none;border:1px solid var(--red);background:var(--red);color:#fff;border-radius:999px;
+    min-height:36px;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
+  }
+  .stepper{display:flex;align-items:center;gap:8px}
+  .step{
+    appearance:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--hairline);
+    background:#fff;color:var(--ink);font-size:16px;line-height:1;cursor:pointer;font-family:inherit;
+  }
+  .qty{min-width:16px;text-align:center;font-size:14px;font-weight:600}
+  .cartLine{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:start;padding:10px 0;border-bottom:1px solid var(--hairline)}
+  .cartName{font-size:14px;line-height:22px;font-weight:600}
+  .cartMeta{font-size:12px;line-height:20px;color:var(--ink2)}
+  .cartTotal{font-size:14px;font-weight:600;white-space:nowrap}
+  .sum{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:14px;padding-top:12px;border-top:2px solid var(--ink);font-size:16px;font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;
+    border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;
+    font-family:inherit;border:1px solid transparent;
+  }
+  .btnPrimary{background:var(--red);color:#fff}
+  .btnSecondary{background:#fff;color:var(--ink);border-color:var(--hairline)}
+  .callout{border-radius:12px;padding:14px 16px;margin-top:16px;background:var(--sand)}
+  .calloutTitle{font-weight:600;margin:0 0 6px;font-size:14px}
+  .calloutBody{margin:0;font-size:13px;line-height:22px;color:var(--ink2)}
+  .callout.empty{background:var(--sand)}
+  details{margin-top:14px;font-size:13px;color:var(--ink2)}
+  summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+  pre{margin:8px 0 0;padding:12px;background:#faf8f7;border:1px solid var(--hairline);border-radius:8px;
+      font-size:13px;line-height:22px;white-space:pre-wrap;word-break:break-word;color:var(--ink);font-family:inherit}
+  .facts{margin:0}
+  .factRow{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:8px 0;border-bottom:1px solid var(--hairline)}
+  .factRow:last-child{border-bottom:0}
+  .factLabel{color:var(--ink2);font-size:13px}
+  .factValue{font-size:14px}
+  .phones{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}
+  .phone{font-size:14px;font-weight:600;unicode-bidi:isolate}
+  .closing{margin-top:28px;color:var(--ink2);font-size:13px;line-height:22px}
+  .emptySearch{padding:14px 16px;background:var(--sand);border-radius:12px;font-size:13px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="accent"></div>
+    <h1>شيش كباب أبو سعدة</h1>
+    <p class="fact">منيو التيك أواي</p>
+    <p class="intro">أصناف المنيو بأسعارها زي ما هي مطبوعة. علّم على اللي عايزه، والطلب بيتجمع في الآخر وتتبعت رسالة واحدة على واتساب.</p>
+    <p class="demo">نموذج تجريبي للمراجعة — الأسعار والأصناف من المنيو المطبوع للمطعم.</p>
+
+    <p class="label">الأقسام</p>
+    <h2>اختار القسم أو دوّر على صنف</h2>
+    <div class="chips" id="chips" role="group" aria-label="أقسام المنيو"></div>
+    <label class="searchLabel">دوّر على صنف
+      <input class="search" id="search" type="search" placeholder="مثال: كباب، رز، شوربة">
+    </label>
+
+    <p class="label" id="listLabel">الأصناف</p>
+    <h2 id="listHeading"></h2>
+    <p class="note" id="listNote" hidden></p>
+    <div id="list"></div>
+
+    <p class="label">الطلب</p>
+    <h2 id="cartHeading">طلبك</h2>
+    <div id="cart"></div>
+    <div id="cartFoot"></div>
+
+    <h2>المطعم</h2>
+    <div class="facts" id="facts"></div>
+    <div id="phonesBox"></div>
+
+    <p class="closing">الأسعار والأصناف منقولة من المنيو المطبوع للمطعم. الصفحة دي بتجهّز رسالة الطلب بس — الطلب مايتأكدش غير لما تبعت الرسالة على واتساب ويأكدها المطعم.</p>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   الإعدادات — كل اللي محتاج يتغير في مكان واحد
+   ========================================================================== */
+var CONFIG = {
+  // رقم واتساب الطلبات بالصيغة الدولية وبدون + (مثال: 201012345678).
+  // سيبها فاضية لحد ما المطعم يأكد الرقم؛ الزر بيظهر أوتوماتيك أول ما يتكتب.
+  whatsappNumber: '',
+  // عنوان المطعم زي ما هيظهر في آخر الصفحة. فاضية = السطر مش بيظهر.
+  address: '',
+  phones: ['01092456000','01092458000','01092457000','01092459000','0223762406','0223762456']
+};
+
+var CATEGORIES = [
+ {id:'hawawshi',label:'حواوشي',items:[
+  {id:'h1',name:'حواوشي صغير',price:40},
+  {id:'h2',name:'حواوشي وسط',price:50},
+  {id:'h3',name:'حواوشي كبير',price:60},
+  {id:'h4',name:'حواوشي كفتة عجالي',price:80},
+  {id:'h5',name:'حواوشي كفتة ضاني',price:100}]},
+ {id:'sandwiches',label:'سندوتشات',items:[
+  {id:'s1',name:'سندوتش كباب',price:135},
+  {id:'s2',name:'سندوتش طرب',price:80},
+  {id:'s3',name:'سندوتش كفتة',price:60},
+  {id:'s4',name:'سندوتش سجق',price:60},
+  {id:'s5',name:'سندوتش طاووق',price:60},
+  {id:'s6',name:'سندوتش كبدة وقوانح',price:50},
+  {id:'s7',name:'سندوتش كبدة باللية',price:50}]},
+ {id:'grill',label:'مشويات',note:'ك. يعني كيلو، و ر. يعني ربع، زي ما هي مكتوبة في المنيو.',items:[
+  {id:'g1',name:'ك. ريش ضاني',price:1100},
+  {id:'g2',name:'ك. كباب ضاني',price:1100},
+  {id:'g3',name:'ك. كباب كندوز',price:900},
+  {id:'g4',name:'ك. مشكل كفتة وكباب',price:800},
+  {id:'g5',name:'ك. كفتة ضاني',price:480},
+  {id:'g6',name:'ك. كفتة عجالي',price:440},
+  {id:'g7',name:'ك. طرب ضاني',price:640},
+  {id:'g8',name:'ك. سجق ضاني',price:480},
+  {id:'g9',name:'ك. كفتة وطرب',price:560},
+  {id:'g10',name:'ك. كبدة ضاني مشوي',price:900}]},
+ {id:'birds',label:'طيور',note:'ك. يعني كيلو، زي ما هي مكتوبة في المنيو.',items:[
+  {id:'b1',name:'فرخة شواية',price:270},
+  {id:'b2',name:'فرخة شيش',price:270},
+  {id:'b3',name:'فرخة تكا',price:280},
+  {id:'b4',name:'جوز حمام محشي',price:360},
+  {id:'b5',name:'ك. شيش طاووق',price:460},
+  {id:'b6',name:'ك. كبدة وقوانح مشوي',price:200}]},
+ {id:'salads',label:'سلطات',items:[
+  {id:'sa1',name:'سلطة خضراء',price:10},
+  {id:'sa2',name:'سلطة طحينة',price:10},
+  {id:'sa3',name:'سلطة تومية',price:20},
+  {id:'sa4',name:'سلطة كول سلو',price:20},
+  {id:'sa5',name:'سلطة بابا غنوج',price:20},
+  {id:'sa6',name:'سلطة باذنجان',price:20},
+  {id:'sa7',name:'مخلل بلدي',price:10}]},
+ {id:'kitchen',label:'مطبخ',items:[
+  {id:'k1',name:'رز بسمتي خلطة',price:45},
+  {id:'k2',name:'رز بسمتي كبدة',price:45},
+  {id:'k3',name:'رز بسمتي سادة',price:35},
+  {id:'k4',name:'رز شعيرية كبدة',price:40},
+  {id:'k5',name:'رز شعيرية سادة',price:30},
+  {id:'k6',name:'رز ابيض سادة',price:30},
+  {id:'k7',name:'رز زعفران',price:30},
+  {id:'k8',name:'طبق مكرونة بشاميل كبير',price:70},
+  {id:'k9',name:'طبق مكرونة بشاميل صغير',price:40},
+  {id:'k10',name:'اسباجتي كبدة',price:45},
+  {id:'k11',name:'اسباجتي صلصة',price:30},
+  {id:'k12',name:'فتة سادة',price:50},
+  {id:'k13',name:'باميا سادة',price:45},
+  {id:'k14',name:'بطاطس سادة',price:35},
+  {id:'k15',name:'تورلي سادة',price:35},
+  {id:'k16',name:'ملوخية سادة',price:35}]},
+ {id:'soup',label:'شوربة',items:[
+  {id:'so1',name:'شوربة لسان',price:15},
+  {id:'so2',name:'شوربة خضار',price:30},
+  {id:'so3',name:'شوربة كوارع',price:50},
+  {id:'so4',name:'ربع ورق عنب',price:60},
+  {id:'so5',name:'ربع ممبار',price:60}]},
+ {id:'tagine',label:'طواجن',items:[
+  {id:'t1',name:'نفر مندي فتة وشوربة',price:350},
+  {id:'t2',name:'موزة خاروف فتة وشوربة',price:350},
+  {id:'t3',name:'نفر أو موزة كندوز فتة وشوربة',price:300},
+  {id:'t4',name:'طاجن لحمة بصل',price:180},
+  {id:'t5',name:'طاجن لحمة بامية',price:190},
+  {id:'t6',name:'طاجن لحمة بطاطس',price:180},
+  {id:'t7',name:'طاجن لحمة تورلي',price:180},
+  {id:'t8',name:'طاجن لحمة ورق عنب',price:190},
+  {id:'t9',name:'طاجن لحمة زمزمر',price:180},
+  {id:'t10',name:'طاجن لحمة فتة',price:180},
+  {id:'t11',name:'طاجن كوارع ورق عنب',price:350},
+  {id:'t12',name:'طاجن كوارع فتة',price:350},
+  {id:'t13',name:'طاجن كوارع صلصة',price:300},
+  {id:'t14',name:'طاجن عكاوي',price:350},
+  {id:'t15',name:'طاجن طلل',price:200},
+  {id:'t16',name:'طاجن حمام فريك',price:175},
+  {id:'t17',name:'طاجن رز معمر سادة',price:80}]},
+ {id:'trays',label:'صواني',items:[
+  {id:'p1',name:'صنية العروسة',price:2000,note:'فرد حمام + فرخة + نص كفتة + نص كباب + ربع طرب + نص رز + سلطات'},
+  {id:'p2',name:'صنية العتاولة',price:1750,note:'نص كباب + نفر مندي + نص كفتة + ربع كبدة + ربع طاووك + نص رز + سلطات عيش'},
+  {id:'p3',name:'صنية ابو سعدة',price:1400,note:'ربع كباب + ربع ريش + نص كفتة + ربع طرب + ربع سجق + نص طاووك + نص رز + سلطات'},
+  {id:'p4',name:'صنية الشلة',price:700,note:'نص كفتة + نص فرخة + ربع سجق + ربع طرب + نص رز + سلطات + عيش'},
+  {id:'p5',name:'صنية الاسرة',price:550,note:'ربع كفتة + ربع طاووك + نص فرخة + 4 حواوشي + رز + سلطات'}]},
+ {id:'meals',label:'وجبات',items:[
+  {id:'m1',name:'وجبة دجور بانية مشوي',price:125,note:'رز + سلطة + طحينة + عيش'},
+  {id:'m2',name:'وجبة فراخ',price:175,note:'كفتة + رز + خضار + سلطة + طحينة + عيش'},
+  {id:'m3',name:'وجبة مكس',price:200,note:'٢ قطعة شيش + ٢ سيخ كفتة + ٢ سيخ طرب + رز'},
+  {id:'m4',name:'وجبة مكس لحوم',price:260,note:'كباب + كفتة + سجق + رز'},
+  {id:'m5',name:'وجبة سخنة',price:280,note:'فرد حمام + ٢ سيخ طرب + رز'}]}
+];
+
+var ALL = [];
+CATEGORIES.forEach(function(c){ c.items.forEach(function(i){ ALL.push({item:i, categoryLabel:c.label}); }); });
+
+var state = { category: CATEGORIES[0].id, query: '', cart: [] };
+
+function money(v){ return v.toLocaleString('en-US') + ' ج.م'; }
+function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function byId(id){ return document.getElementById(id); }
+
+function qtyOf(id){
+  for (var i=0;i<state.cart.length;i++) if (state.cart[i].item.id===id) return state.cart[i].qty;
+  return 0;
+}
+function add(item){
+  for (var i=0;i<state.cart.length;i++){
+    if (state.cart[i].item.id===item.id){ state.cart[i].qty++; render(); return; }
+  }
+  state.cart.push({item:item, qty:1}); render();
+}
+function remove(item){
+  for (var i=0;i<state.cart.length;i++){
+    if (state.cart[i].item.id===item.id){
+      state.cart[i].qty--;
+      if (state.cart[i].qty<=0) state.cart.splice(i,1);
+      render(); return;
+    }
+  }
+}
+function stepper(item){
+  var box = el('div','stepper');
+  if (qtyOf(item.id)===0){
+    var b = el('button','add','أضف'); b.type='button'; b.setAttribute('aria-label','أضف للطلب');
+    b.onclick = function(){ add(item); };
+    box.appendChild(b);
+    return box;
+  }
+  var minus = el('button','step','−'); minus.type='button'; minus.setAttribute('aria-label','قلل الكمية'); minus.onclick=function(){ remove(item); };
+  var q = el('span','qty', String(qtyOf(item.id))); q.setAttribute('aria-label','الكمية '+qtyOf(item.id));
+  var plus = el('button','step','+'); plus.type='button'; plus.setAttribute('aria-label','زود الكمية'); plus.onclick=function(){ add(item); };
+  box.appendChild(minus); box.appendChild(q); box.appendChild(plus);
+  return box;
+}
+
+function renderChips(){
+  var box = byId('chips'); box.innerHTML='';
+  CATEGORIES.forEach(function(c){
+    var b = el('button','chip',c.label); b.type='button';
+    b.setAttribute('aria-pressed', (!state.query.trim() && c.id===state.category) ? 'true':'false');
+    b.onclick = function(){ state.query=''; byId('search').value=''; state.category=c.id; render(); };
+    box.appendChild(b);
+  });
+}
+
+function renderList(){
+  var searching = state.query.trim().length>0;
+  var term = state.query.trim();
+  var rows, heading, note='';
+  if (searching){
+    rows = ALL.filter(function(r){ return r.item.name.indexOf(term)>-1; });
+    byId('listLabel').textContent = 'نتيجة البحث';
+    heading = 'نتيجة البحث عن «'+term+'» ('+rows.length+')';
+  } else {
+    var cat = CATEGORIES.filter(function(c){ return c.id===state.category; })[0] || CATEGORIES[0];
+    rows = cat.items.map(function(i){ return {item:i, categoryLabel:''}; });
+    byId('listLabel').textContent = 'الأصناف';
+    heading = cat.label;
+    note = cat.note || '';
+  }
+  byId('listHeading').textContent = heading;
+  var noteEl = byId('listNote');
+  if (note){ noteEl.textContent = note; noteEl.hidden=false; } else { noteEl.textContent=''; noteEl.hidden=true; }
+
+  var list = byId('list'); list.innerHTML='';
+  if (!rows.length){
+    var empty = el('div','emptySearch','مفيش صنف بالاسم ده. جرّب كلمة أقصر، زي «كباب» أو «رز»، أو اختار قسم من فوق.');
+    list.appendChild(empty); return;
+  }
+  rows.forEach(function(r){
+    var row = el('div','item');
+    var text = el('div','');
+    text.appendChild(el('div','itemName', r.item.name));
+    if (r.item.note) text.appendChild(el('div','itemNote', r.item.note));
+    if (r.categoryLabel) text.appendChild(el('div','itemTag', r.categoryLabel));
+    var side = el('div','side');
+    side.appendChild(el('div','price', money(r.item.price)));
+    side.appendChild(stepper(r.item));
+    row.appendChild(text); row.appendChild(side);
+    list.appendChild(row);
+  });
+}
+
+function orderText(){
+  var lines = ['طلب من منيو أبو سعدة'];
+  state.cart.forEach(function(l){ lines.push('• '+l.qty+' × '+l.item.name+' = '+money(l.item.price*l.qty)); });
+  lines.push('الإجمالي: '+money(total()));
+  lines.push(''); lines.push('الاسم: '); lines.push('العنوان: ');
+  return lines.join('\n');
+}
+function total(){
+  var t=0; state.cart.forEach(function(l){ t += l.item.price*l.qty; }); return t;
+}
+function pieceCount(){
+  var n=0; state.cart.forEach(function(l){ n += l.qty; }); return n;
+}
+
+function renderCart(){
+  var cartBox = byId('cart'), foot = byId('cartFoot');
+  cartBox.innerHTML=''; foot.innerHTML='';
+  byId('cartHeading').textContent = pieceCount()>0 ? 'طلبك ('+pieceCount()+')' : 'طلبك';
+
+  if (!state.cart.length){
+    var c = el('div','callout empty');
+    c.appendChild(el('p','calloutTitle','الطلب فاضي'));
+    c.appendChild(el('p','calloutBody','اضغط «أضف» جنب أي صنف، وهيتجمع هنا مع الإجمالي.'));
+    cartBox.appendChild(c); return;
+  }
+
+  state.cart.forEach(function(l){
+    var row = el('div','cartLine');
+    var text = el('div','');
+    text.appendChild(el('div','cartName', l.item.name));
+    text.appendChild(el('div','cartMeta', l.qty+' × '+money(l.item.price)));
+    var side = el('div','side');
+    side.appendChild(el('div','cartTotal', money(l.item.price*l.qty)));
+    side.appendChild(stepper(l.item));
+    row.appendChild(text); row.appendChild(side);
+    cartBox.appendChild(row);
+  });
+
+  var sum = el('div','sum');
+  sum.appendChild(el('span','', 'الإجمالي'));
+  sum.appendChild(el('span','', money(total())));
+  foot.appendChild(sum);
+
+  if (CONFIG.whatsappNumber){
+    var actions = el('div','actions');
+    var a = el('a','btn btnPrimary','ابعت الطلب على واتساب');
+    a.href = 'https://wa.me/'+CONFIG.whatsappNumber+'?text='+encodeURIComponent(orderText());
+    a.target = '_blank'; a.rel = 'noopener';
+    actions.appendChild(a);
+    var copy = el('button','btn btnSecondary','انسخ نص الطلب'); copy.type='button';
+    copy.onclick = function(){
+      var t = orderText();
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){ copy.textContent='اتنسخ'; setTimeout(function(){ copy.textContent='انسخ نص الطلب'; },2000); },
+          function(){ copy.textContent='مقدرتش أنسخ'; });
+      } else { copy.textContent='مقدرتش أنسخ'; }
+    };
+    actions.appendChild(copy);
+    foot.appendChild(actions);
+  } else {
+    var w = el('div','callout');
+    w.appendChild(el('p','calloutTitle','رقم واتساب الطلبات لسه مش متحدد'));
+    w.appendChild(el('p','calloutBody','الطلب بيتجمع صح والإجمالي ظاهر فوق. أول ما رقم الواتساب يتضاف، الزر هنا هيبعت الرسالة كاملة فيها الأصناف والكميات والإجمالي.'));
+    foot.appendChild(w);
+  }
+
+  var det = el('details');
+  var sm = el('summary','','شوف نص الرسالة اللي هتتبعت');
+  var pre = el('pre','', orderText());
+  det.appendChild(sm); det.appendChild(pre);
+  foot.appendChild(det);
+}
+
+function renderFacts(){
+  var box = byId('facts'); box.innerHTML='';
+  function row(label, value){
+    var r = el('div','factRow');
+    r.appendChild(el('div','factLabel', label));
+    r.appendChild(el('div','factValue', value));
+    box.appendChild(r);
+  }
+  if (CONFIG.address) row('العنوان', CONFIG.address);
+  row('التوصيل','خدمة توصيل لحد باب البيت.');
+
+  var pbox = byId('phonesBox'); pbox.innerHTML='';
+  var pl = el('div','factLabel','أرقام المطعم');
+  pl.style.marginTop='16px'; pl.style.marginBottom='6px';
+  pbox.appendChild(pl);
+  var wrap = el('div','phones');
+  CONFIG.phones.forEach(function(p){ var s = el('span','phone',p); s.setAttribute('dir','ltr'); wrap.appendChild(s); });
+  pbox.appendChild(wrap);
+}
+
+function render(){ renderChips(); renderList(); renderCart(); }
+
+byId('search').addEventListener('input', function(e){ state.query = e.target.value; render(); });
+renderFacts();
+render();
+</script>
+</body>
+</html>
