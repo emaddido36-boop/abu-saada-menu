@@ -339,18 +339,18 @@ var CATEGORIES = [
   {id:'s5',name:'سندوتش طاووك',price:60},
   {id:'s6',name:'سندوتش كبدة وقوانح',price:50},
   {id:'s7',name:'سندوتش كبدة باللية',price:50}]},
- {id:'grill',label:'مشويات',photo:'grill.jpg',note:'ك. يعني كيلو، و ر. يعني ربع، زي ما هي مكتوبة في المنيو.',items:[
-  {id:'g1',name:'ك. ريش ضاني',price:1100},
-  {id:'g2',name:'ك. كباب ضاني',price:1100},
-  {id:'g3',name:'ك. كباب كندوز',price:900},
-  {id:'g4',name:'ك. مشكل كفتة+كباب',price:800},
-  {id:'g5',name:'ك. كفتة ضاني',price:480},
-  {id:'g6',name:'ك. كفتة عجالي',price:440},
-  {id:'g7',name:'ك. طرب ضاني',price:640},
-  {id:'g8',name:'ك. سجق ضاني',price:480},
-  {id:'g9',name:'ك. كفتة وطرب',price:560},
-  {id:'g10',name:'ك. كبدة ضاني مشوي',price:900}]},
- {id:'birds',label:'طيور',photo:'birds.jpg',note:'ك. يعني كيلو، زي ما هي مكتوبة في المنيو.',items:[
+ {id:'grill',label:'مشويات',photo:'new-grill.jpg',note:'ك. يعني كيلو. اختار الوزن اللي تحبه، وسعر الأوزان بيتأكد معاك على الواتساب.',items:[
+  {id:'g1',name:'ك. ريش ضاني',price:1100,variants:[{key:'quarter',label:'ربع',price:null},{key:'half',label:'نص',price:null},{key:'threeq',label:'كيلو إلا ربع',price:null},{key:'kilo',label:'كيلو',price:1100}],weight:true},
+  {id:'g2',name:'ك. كباب ضاني',price:1100,variants:[{key:'quarter',label:'ربع',price:null},{key:'half',label:'نص',price:null},{key:'threeq',label:'كيلو إلا ربع',price:null},{key:'kilo',label:'كيلو',price:1100}],weight:true},
+  {id:'g3',name:'ك. كباب كندوز',price:900,variants:[{key:'quarter',label:'ربع',price:null},{key:'half',label:'نص',price:null},{key:'threeq',label:'كيلو إلا ربع',price:null},{key:'kilo',label:'كيلو',price:900}],weight:true},
+  {id:'g4',name:'ك. مشكل كفتة+كباب',price:800,variants:[{key:'quarter',label:'ربع',price:null},{key:'half',label:'نص',price:null},{key:'threeq',label:'كيلو إلا ربع',price:null},{key:'kilo',label:'كيلو',price:800}],weight:true},
+  {id:'g5',name:'ك. كفتة ضاني',price:480,variants:[{key:'quarter',label:'ربع',price:null},{key:'half',label:'نص',price:null},{key:'threeq',label:'كيلو إلا ربع',price:null},{key:'kilo',label:'كيلو',price:480}],weight:true},
+  {id:'g6',name:'ك. كفتة عجالي',price:440,variants:[{key:'quarter',label:'ربع',price:null},{key:'half',label:'نص',price:null},{key:'threeq',label:'كيلو إلا ربع',price:null},{key:'kilo',label:'كيلو',price:440}],weight:true},
+  {id:'g7',name:'ك. طرب ضاني',price:640,variants:[{key:'quarter',label:'ربع',price:null},{key:'half',label:'نص',price:null},{key:'threeq',label:'كيلو إلا ربع',price:null},{key:'kilo',label:'كيلو',price:640}],weight:true},
+  {id:'g8',name:'ك. سجق ضاني',price:480,variants:[{key:'quarter',label:'ربع',price:null},{key:'half',label:'نص',price:null},{key:'threeq',label:'كيلو إلا ربع',price:null},{key:'kilo',label:'كيلو',price:480}],weight:true},
+  {id:'g9',name:'ك. كفتة+طرب',price:560,variants:[{key:'quarter',label:'ربع',price:null},{key:'half',label:'نص',price:null},{key:'threeq',label:'كيلو إلا ربع',price:null},{key:'kilo',label:'كيلو',price:560}],weight:true},
+  {id:'g10',name:'ك. كبدة ضاني مشوي',price:900,variants:[{key:'quarter',label:'ربع',price:null},{key:'half',label:'نص',price:null},{key:'threeq',label:'كيلو إلا ربع',price:null},{key:'kilo',label:'كيلو',price:900}],weight:true}]},
+ {id:'birds',label:'طيور',photo:'new-birds.jpg',note:'ك. يعني كيلو. اختار الوزن اللي تحبه، وسعر الأوزان بيتأكد معاك على الواتساب.',items:[
   {id:'b1',name:'فرخة شواية',price:270,photo:'birds-a.jpg',variants:[
    {key:'full',label:'كاملة',price:270},
    {key:'half',label:'نص',price:135},
@@ -363,8 +363,8 @@ var CATEGORIES = [
    {key:'full',label:'كاملة',price:280},
    {key:'half',label:'نص',price:140}]},
   {id:'b4',name:'جوز حمام محشي',price:360},
-  {id:'b5',name:'ك. شيش طاووق',price:460},
-  {id:'b6',name:'ك. كبدة وقوانح مشوي',price:200}]},
+  {id:'b5',name:'ك. شيش طاووك',price:460,variants:[{key:'quarter',label:'ربع',price:null},{key:'half',label:'نص',price:null},{key:'threeq',label:'كيلو إلا ربع',price:null},{key:'kilo',label:'كيلو',price:460}],weight:true},
+  {id:'b6',name:'ك. كبدة وقوانح مشوي',price:200,variants:[{key:'quarter',label:'ربع',price:null},{key:'half',label:'نص',price:null},{key:'threeq',label:'كيلو إلا ربع',price:null},{key:'kilo',label:'كيلو',price:200}],weight:true}]},
  {id:'salads',label:'سلطات',items:[
   {id:'sa1',name:'سلطة خضراء',price:10},
   {id:'sa2',name:'سلطة طحينة',price:10},
@@ -414,7 +414,7 @@ var CATEGORIES = [
   {id:'t15',name:'طاجن طلل',price:200},
   {id:'t16',name:'طاجن حمام فريك',price:175},
   {id:'t17',name:'طاجن رز معمر سادة',price:80}]},
- {id:'trays',label:'صواني',photo:'trays.jpg',items:[
+ {id:'trays',label:'صواني',photo:'new-trays.jpg',items:[
   {id:'p1',name:'صنية العروسة',price:2000,photo:'trays-a.jpg',note:'فرد حمام + فرخة + نص كفتة + نص كباب + ربع طرب + نص رز + سلطات'},
   {id:'p2',name:'صنية العتاولة',price:1750,photo:'trays-b.jpg',note:'نص كباب + نفر مندي + نص كفتة + ربع طرب + ربع كبدة + ربع طاووك + نص رز + سلطات عيش'},
   {id:'p3',name:'صنية ابو سعدة',price:1400,note:'ربع كباب + ربع ريش + نص كفتة + ربع طرب + ربع سجق + نص طاووك + نص رز + سلطات'},
@@ -423,9 +423,9 @@ var CATEGORIES = [
  {id:'meals',label:'وجبات',photo:'meals.jpg',items:[
   {id:'m1',name:'وجبة صدور بانية مشوي',price:125,photo:'meals-a.jpg',note:'رز + سلطة + طحينة + عيش'},
   {id:'m2',name:'وجبة فراخ',price:175,note:'كفتة + رز + خضار + سلطة + طحينة + عيش'},
-  {id:'m3',name:'وجبة مكس',price:200,note:'٢ قطعة شيش + ٢ سيخ كفتة + ٢ سيخ طرب + رز'},
+  {id:'m3',name:'وجبة مكس',price:200,note:'٢ قطعة شيش + ٢ سيخ كفتة + ٢ سياخ طرب + رز'},
   {id:'m4',name:'وجبة مكس لحوم',price:260,note:'كباب + كفتة + سجق + رز'},
-  {id:'m5',name:'وجبة سخنة',price:280,note:'فرد حمام + ٢ سيخ طرب + رز'}]}
+  {id:'m5',name:'وجبة سخنة',price:280,note:'فرد حمام + ٢ سياخ طرب + رز'}]}
 ];
 
 /* =====================  المنطق  ===================== */
@@ -434,6 +434,7 @@ var state = { q: '', cart: {}, active: null, name: '', addr: '' };
 function byId(i){ return document.getElementById(i); }
 function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
 function money(n){ return n + ' ج.م'; }
+function priceText(p){ return (p==null) ? 'حسب الطلب' : money(p); }
 function pad2(n){ return (n<10?'0':'') + n; }
 
 function sellables(){
@@ -456,8 +457,18 @@ function findItem(id){
   return r || null;
 }
 function total(){
-  var t=0; for (var k in state.cart){ var it=findItem(k); if(it) t += it.price*state.cart[k]; }
+  var t=0; for (var k in state.cart){ var it=findItem(k); if(it && it.price!=null) t += it.price*state.cart[k]; }
   return t;
+}
+function pendingUnits(){
+  var n=0; for (var k in state.cart){ var it=findItem(k); if(it && it.price==null) n += state.cart[k]; }
+  return n;
+}
+function totalLabel(){
+  var t=total(), p=pendingUnits();
+  if (!p) return money(t);
+  if (!t) return 'حسب الطلب';
+  return money(t) + ' +';
 }
 function count(){
   var n=0; for (var k in state.cart) n += state.cart[k];
@@ -467,9 +478,9 @@ function orderText(){
   var lines = ['طلب من منيو أبو سعدة'];
   sellables().forEach(function(r){
     var q = state.cart[r.id];
-    if (q) lines.push('• ' + q + ' × ' + r.name + ' = ' + money(r.price*q));
+    if (q) lines.push('• ' + q + ' × ' + r.name + ' = ' + (r.price==null ? 'حسب الطلب' : money(r.price*q)));
   });
-  lines.push('الإجمالي: ' + money(total()));
+  lines.push('الإجمالي: ' + money(total()) + (pendingUnits() ? ' + بنود حسب الطلب' : ''));
   var nm = (state.name || '').trim();
   var ad = (state.addr || '').trim();
   if (nm || ad){
@@ -511,11 +522,16 @@ function variantCard(item, tag){
   body.appendChild(el('div','itemName', item.name));
   if (item.note) body.appendChild(el('div','itemNote', item.note));
   if (tag) body.appendChild(el('div','itemTag', tag));
-  body.appendChild(el('div','itemNote varHint','اختار الجزء — السعر بيتغير على حسب اختيارك'));
+  body.appendChild(el('div','itemNote varHint', item.weight ? 'اختار الوزن — سعر الأوزان بيتأكد معاك على الواتساب' : 'اختار الجزء — السعر بيتغير على حسب اختيارك'));
   var price = el('div','price');
-  var minP = item.variants.reduce(function(m,v){ return v.price<m ? v.price : m; }, item.variants[0].price);
-  price.appendChild(document.createTextNode('من ' + minP));
-  price.appendChild(el('i',null,'ج.م'));
+  if (item.weight){
+    price.appendChild(document.createTextNode(String(item.price)));
+    price.appendChild(el('i',null,'ج.م / كيلو'));
+  } else {
+    var minP = item.variants.reduce(function(m,v){ return v.price<m ? v.price : m; }, item.variants[0].price);
+    price.appendChild(document.createTextNode('من ' + minP));
+    price.appendChild(el('i',null,'ج.م'));
+  }
   row.appendChild(body); row.appendChild(price);
   if (item.photo) row.appendChild(photoBox(item.photo, item.name, 'itemPhoto'));
   var list = el('div','varList');
@@ -525,7 +541,7 @@ function variantCard(item, tag){
     vr.setAttribute('data-item', s.id);
     var nm = el('div','varName');
     nm.appendChild(el('b',null,v.label));
-    nm.appendChild(el('span','varPrice', money(v.price)));
+    nm.appendChild(el('span','varPrice', v.price==null ? 'حسب الطلب' : money(v.price)));
     vr.appendChild(nm);
     var slot = el('div','slot');
     slot.appendChild(stepper(s));
@@ -649,7 +665,7 @@ function renderMenu(){
 
 function renderBar(){
   var t = total(), n = count();
-  byId('barSum').textContent = money(t);
+  byId('barSum').textContent = totalLabel();
   byId('barCount').textContent = n ? '(' + n + ' صنف)' : '';
   var a = byId('waBtn');
   if (!CONFIG.whatsappNumber){
@@ -673,7 +689,7 @@ function renderSheet(){
   var lines = byId('sheetLines'); lines.innerHTML='';
   var n = count();
   byId('sheetTitle').textContent = n ? 'طلبك (' + n + ')' : 'طلبك';
-  byId('sheetSum').textContent = money(total());
+  byId('sheetSum').textContent = totalLabel();
   var acts = byId('sheetActions'); acts.innerHTML='';
 
   if (!n){
@@ -686,14 +702,18 @@ function renderSheet(){
       line.setAttribute('data-item', r.id);
       var cl = el('div','cl');
       cl.appendChild(el('b',null,r.name));
-      cl.appendChild(el('span',null, q + ' × ' + money(r.price)));
+      cl.appendChild(el('span',null, q + ' × ' + (r.price==null ? 'حسب الطلب' : money(r.price))));
       line.appendChild(cl);
-      line.appendChild(el('div','clTotal', money(r.price*q)));
+      line.appendChild(el('div','clTotal', r.price==null ? 'حسب الطلب' : money(r.price*q)));
       var slot = el('div','slot');
       slot.appendChild(stepper(r));
       line.appendChild(slot);
       lines.appendChild(line);
     });
+  }
+
+  if (pendingUnits()){
+    lines.appendChild(el('p','emptySearch','البنود اللي مكتوب عليها «حسب الطلب» سعرها بيتأكد معاك على الواتساب قبل التنفيذ.'));
   }
 
   if (!CONFIG.whatsappNumber){
